@@ -111,7 +111,7 @@ func (db *DB) SearchWithFilter(queryVector []float32, topK int, filter *SearchFi
 		queryBuilder.WriteString(strings.Join(whereClauses, " AND "))
 	}
 
-	queryBuilder.WriteString(" ORDER BY distance ASC LIMIT ?")
+	queryBuilder.WriteString(" ORDER BY distance ASC NULLS LAST LIMIT ?")
 	args = append(args, topK)
 
 	query := queryBuilder.String()
